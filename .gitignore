@@ -1,0 +1,14 @@
+.venv/
+app/.venv/
+**/.venv/
+.venv.tar.gz
+app/.venv.tar.gz
+__pycache__/
+*.pyc
+*.parquet
+.ipynb_checkpoints/
+*.log
+data/*.txt
+!data/.gitkeep
+app/data/*.txt
+!app/data/.gitkeep

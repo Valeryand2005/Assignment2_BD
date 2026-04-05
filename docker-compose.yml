@@ -1,0 +1,47 @@
+services:
+  cluster-master:
+    image: firasj/spark-docker-cluster
+    container_name: cluster-master
+    ports:
+      - "8088:8088"
+      - "4040:4040"
+      - "19888:19888"
+      - "9000:9000"
+      - "9870:9870"
+    volumes:
+      - "./app:/app"
+    networks:
+      - spark-cluster
+    depends_on:
+      - cluster-slave-1
+      - scylla-server
+    hostname: cluster-master
+    tty: true
+    working_dir: /app
+    environment:
+      - SCYLLA_HOST=scylla-server
+    entrypoint:
+      - bash
+      - /app/app.sh
+
+  cluster-slave-1:
+    image: firasj/spark-docker-cluster
+    container_name: cluster-slave-1
+    networks:
+      - spark-cluster
+    hostname: cluster-slave-1
+    tty: true
+
+  scylla-server:
+    image: scylladb/scylla:5.4
+    container_name: scylla-server
+    ports:
+      - "9042:9042"
+    networks:
+      - spark-cluster
+    hostname: scylla-server
+    command: --smp 1 --memory 750M --overprovisioned 1 --api-address 0.0.0.0
+
+networks:
+  spark-cluster:
+    driver: bridge

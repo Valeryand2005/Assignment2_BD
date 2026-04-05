@@ -1,0 +1,2 @@
+# Shell scripts must use LF so Linux containers (bash) run correctly on Windows.
+*.sh text eol=lf
