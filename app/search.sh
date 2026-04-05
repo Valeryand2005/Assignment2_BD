@@ -1,4 +1,4 @@
-#!/bin/bash
+
 set -euo pipefail
 
 cd /app
@@ -16,7 +16,6 @@ fi
 export SPARK_MASTER="${SPARK_MASTER:-yarn}"
 export SCYLLA_HOST="${SCYLLA_HOST:-scylla-server}"
 
-# Pass query as argv — stdin often does not reach the driver under YARN spark-submit (would hang on sys.stdin.read()).
 spark-submit \
   --master yarn \
   --deploy-mode client \

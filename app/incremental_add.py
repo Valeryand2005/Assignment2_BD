@@ -1,8 +1,4 @@
-"""
-Add a single local UTF-8 document to ScyllaDB index (optional incremental indexing).
-Filename must be <doc_id>_<title>.txt (title may use underscores for spaces).
-Uses same tokenization as MapReduce mapper1.
-"""
+
 import os
 import re
 import sys

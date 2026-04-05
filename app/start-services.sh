@@ -1,5 +1,3 @@
-#!/bin/bash
-# Runs on the master node only
 
 set -euo pipefail
 

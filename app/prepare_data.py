@@ -1,12 +1,4 @@
-"""
-Prepare corpus: 100 docs from parquet -> local data/*.txt -> HDFS /data -> RDD TSV -> /input/data (1 partition).
-No Pandas; PySpark only.
 
-Usage:
-  spark-submit --master 'local[*]' prepare_data.py parquet
-  hdfs dfs -put data/*.txt /data/
-  spark-submit --master yarn prepare_data.py tsv
-"""
 import os
 import re
 import sys
